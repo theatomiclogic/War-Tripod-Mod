@@ -29,7 +29,7 @@ Edits and mixes of these recordings from freesound.org, all CC0 (public domain):
 
 ## Not in this repository
 
-- **Tripod model:** the mod is built on "Tripod War of the Worlds 2005" (`Tripod 2005.gltf`). It was made by someone else and the download named no author or licence, so it is not shared here.
+- **Tripod model:** the mod is based on ["Tripod - War of the Worlds (2005)"](https://sketchfab.com/3d-models/tripod-war-of-the-worlds-2005-d8381b2689fc40f78d4902f0b8776f68) by [DreadOf2005](https://sketchfab.com/Bountifuljest), licensed under [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/). Get it from that page. The author credits the model to War of the Worlds Productions and the textures to themself. Changes: scaled, surfaces turned outward, new game skeleton, tentacles added.
 - **Horn:** the installed mod uses a recording of the film's horn, whose rights are not cleared.
 
 Tentacles, simplified distance models, animations, shaders and effects were made for this mod.
