@@ -42,3 +42,7 @@
 /UnityProject/Assets/Tripod/Art/*
 !/UnityProject/Assets/Tripod/Art/FX_*.png
 !/UnityProject/Assets/Tripod/Art/FX_*.png.meta
+!/images/
+/images/*
+!/images/steam_header.png
+!/images/steam_header_plugin.png
