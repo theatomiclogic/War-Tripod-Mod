@@ -1,0 +1,119 @@
+WAR TRIPOD - PLUGIN VERSION (RocketMod server plugin + mod files)
+=================================================================
+
+This is a second, separate version. The Unity-only version (IDs 61330/61331) is not changed and
+both can be installed side by side.
+
+INSTALL
+  1. WarTripodPlugin (folder)  ->  U3DS\Servers\<your server>\Bundles\
+  2. WarTripod.dll             ->  U3DS\Servers\<your server>\Rocket\Plugins\
+  3. Players need the same files, and on a server the game takes them only from the Workshop:
+     publish the WarTripodPlugin folder there and add its file ID to File_IDs in the server's
+     WorkshopDownloadConfig.json. The game's Sandbox folder does NOT work on servers.
+     To test on your own PC without publishing: copy WarTripodPlugin to the game's folder
+     Unturned\Bundles\Workshop\Content\ and restart the game.
+  4. Restart the server. The settings are then in Rocket\Plugins\WarTripod\WarTripod.configuration.xml
+     and all texts in WarTripod.en.translation.xml.
+
+IDs
+  61340 AI tripod (animal)   61341 piloted tripod (vehicle)
+  61342 its ray gun   61343 its power cell   61344-61349 effects
+
+COMMANDS (permission in brackets; admins may do everything)
+  Give a group "tripod" to use the command at all, plus one permission for each part.
+  /tripod spawn          AI tripod where you look, storm first      [tripod.spawn]
+  /tripod pilot          piloted tripod where you look              [tripod.pilot]
+  /tripod invasion [n]   n tripods near towns, announced in chat    [tripod.invasion]
+  /tripod horn           all of them sound the horn                 [tripod.horn]
+  /tripod status         where, doing what, shield, body, captives  [tripod.status]
+  /tripod clear          remove all AI and all empty piloted ones   [tripod.clear]
+  The game's own /animal 61340 works too: the plugin finds every tripod by itself.
+
+PILOTED TRIPOD, KEYS
+  Left click    heat-rays; head, arms and rays follow your aim all round, up and down
+  Right click   tentacle grab
+  Left Ctrl     crouch, again to stand up; it also walks crouched
+  O             the horn (the game's key for locking a vehicle; here it locks nothing)
+  Shift         heavier run          Headlight key   search light
+
+WHAT THE PLUGIN ADDS
+  Force field   A real pool of power. Bullets, rockets, grenades and melee are counted wherever they
+                hit, also 36 m up. It ripples where it is struck, regenerates when left alone and
+                fails when its power is gone; then the machine smokes and hull and legs can be hurt.
+  Walk under it The shield only stops what comes from outside. From under it you can hurt the body.
+  Senses        It sees players (crouching and lying down make you harder to see, walls hide you),
+                hears shots, searches the last place it saw you, then goes back on patrol.
+  Horn          Sounds only when it has someone in its line of sight (and with /tripod horn).
+  Shoot at it   Hit it or its shield on foot and it comes for you: first it tries to grab you with
+                a tentacle, and if it cannot get you, it uses the rays.
+  Rays          Aimed bursts at people, cars and aircraft in range, or the sweep over the ground.
+  Tentacles     Grabs the player next to it. Four captives at once, carried around in the baskets.
+                After HarvestAfterSeconds they are fed to the machine and its shield grows.
+                Bring it down and all captives are set down alive. Captives can shoot it from inside.
+  Piloted       Whoever your tentacle catches is seated in a basket (two), visible to everyone.
+  Invasions     On a timer, only with enough players online; they leave when nobody is near.
+  Reward        Experience shared by the damage each player did, and items where it fell.
+
+SETTINGS (change the file while the server is off)
+  -- force field
+    ShieldPower                 25000   power of the force field
+    ShieldNeverFails            false   true = it can only be hurt from under the shield
+    ShieldRegenPerSecond        100
+    ShieldRegenAfterSeconds     30      seconds without a hit before it regenerates
+    ShieldReturnsAfterSeconds   0       after failing it returns at half power after this time, 0 = never
+    BodyHealth                  6000    at most 65000
+    GunDamage                   1       multiplies all bullets
+    ExplosionDamage             1       multiplies all explosions
+    LegDamage                   0.5     share of the damage that legs take (also melee)
+  -- senses and walking
+    SightDistance               170     metres
+    HearShotsDistance           260     metres
+    ForgetAfterSeconds          12      how long it keeps hunting without seeing you
+    PatrolRadius                450     metres round the place it rose
+    WalkSpeed                   3.8     metres a second, at most 4.2
+    RunSpeed                    13.4    metres a second, at least 13. Between 4.5 and 13 the game
+                                        itself makes every animal jitter on a server
+    TurnDegreesPerSecond        42
+    StepsOverObstacles          true    walks over trees, houses, cars and barricades; false = they stop it (for maps whose ground is made of objects)
+    AttackPilotedTripods        true
+    HornOnSight                 true    the horn when it catches sight of someone
+    GrabShooterFirstSeconds     18      how long it tries to grab the one who shot it before it uses
+                                        the rays, 0 = rays at once
+  -- weapons
+    RayRange                    140     metres
+    SecondsBetweenAttacks       4
+    AimedShots                  4       shots in one burst
+    AimedSpread                 3.5     metres; every shot of a burst is closer
+    AimedRadius                 4       metres round the point it hits
+    AimedPlayerDamage           45
+    AimedVehicleDamage          250
+    AimedBuildingDamage         150
+    SweepPlayerDamage           35      about ten times a second in the ray
+    SweepVehicleDamage          200
+    SweepBuildingDamage         60
+    StompPlayerDamage           150
+    StompVehicleDamage          3000
+    FallPlayerDamage            200
+    ZombieDamage                20000   all its weapons
+  -- tentacles and baskets
+    Tentacles                   true
+    GrabRadius                  5       metres round the point the tentacle strikes
+    HarvestAfterSeconds         60      0 = never
+    HarvestGivesShield          2500    power gained for each captive
+    CaptivesCanFight            true
+  -- piloted tripod
+    PilotNeedsPermission        false   true = only players with tripod.drive
+    PilotedDamageTaken          1       multiplies damage to the piloted one
+    PilotedBaskets              true
+  -- attacks on the map
+    AutomaticInvasions          false
+    InvasionEveryMinutes        60
+    InvasionTripods             1
+    InvasionMinPlayers          2       players online
+    LeaveAfterMinutes           25      without a player near or a hit, 0 = never
+    MaxTripods                  4       AI tripods at the same time
+    Announce                    true    chat messages
+    MessageColor                red
+  -- reward
+    RewardExperience            1500    shared by damage
+    RewardItems                         Id, Amount, Chance in percent
